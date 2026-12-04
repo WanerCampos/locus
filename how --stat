@@ -1,0 +1,79 @@
+[33mcommit 90cb469890b73ca2c52f1209e421037bb0d95bb0[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: WanerCampos <123983378+WanerCampos@users.noreply.github.com>
+Date:   Fri Dec 4 14:27:04 2026 +0000
+
+    Add reactive explorer node skeleton
+
+[1mdiff --git a/locus/reactive_explorer.py b/locus/reactive_explorer.py[m
+[1mnew file mode 100644[m
+[1mindex 0000000..a61b556[m
+[1m--- /dev/null[m
+[1m+++ b/locus/reactive_explorer.py[m
+[36m@@ -0,0 +1,54 @@[m
+[32m+[m[32mimport rclpy[m[41m    [m
+[32m+[m[32mfrom rclpy.node import Node[m
+[32m+[m[32mfrom sensor_msgs.msg import LaserScan[m
+[32m+[m[32mfrom geometry_msgs.msg import TwistStamped[m
+[32m+[m
+[32m+[m[32mclass ReactiveExplorer(Node):[m
+[32m+[m[32m    def __init__(self):[m
+[32m+[m[32m        super().__init__('reactive_explorer')[m
+[32m+[m
+[32m+[m[32m        self.declare_parameter('safe_distance',0.5)[m
+[32m+[m[32m        self.declare_parameter('linear_speed', 0.5)[m
+[32m+[m[32m        self.declare_parameter('angular_speed', 0.5)[m
+[32m+[m
+[32m+[m[32m        self.scan = None[m
+[32m+[m
+[32m+[m[32m        self.scan_sub = self.create_subscription(LaserScan, '/scan', self.scan_callback, 10)[m
+[32m+[m[32m        self.cmd_pub = self.create_publisher(TwistStamped, '/cmd_vel', 10)[m
+[32m+[m
+[32m+[m[32m        self.timer = self.create_timer(0.1, self.control_loop)[m
+[32m+[m
+[32m+[m[32m        self.get_logger().info('ReactiveExplorer Starts')[m
+[32m+[m
+[32m+[m[32m    def scan_callback(self, msg: LaserScan):[m
+[32m+[m[32m        self.scan = msg[m
+[32m+[m
+[32m+[m[32m    def control_loop(self):[m
+[32m+[m[32m        if self.scan is None:[m
+[32m+[m[32m            return[m
+[32m+[m
+[32m+[m[32m        self.get_logger().info(f'{len(self.scan.ranges)} readings')[m
+[32m+[m
+[32m+[m[32m    def publish_cmd(self, linear: float, angular: float):[m
+[32m+[m[32m        msg = TwistStamped()[m
+[32m+[m[32m        msg.header.stamp = self.get_clock().now().to_msg()[m
+[32m+[m[32m        msg.header.frame_id = 'base_link'[m
+[32m+[m[32m        msg.twist.linear.x = linear[m
+[32m+[m[32m        msg.twist.angular.z = angular[m
+[32m+[m[32m        self.cmd_pub.publish(msg)[m
+[32m+[m
+[32m+[m[32mdef main(args=None):[m
+[32m+[m[32m        rclpy.init(args=args)[m
+[32m+[m[32m        node = ReactiveExplorer()[m
+[32m+[m[32m        try:[m
+[32m+[m[32m            rclpy.spin(node)[m
+[32m+[m[32m        except KeyboardInterrupt:[m
+[32m+[m[32m            pass[m
+[32m+[m[32m        finally:[m
+[32m+[m[32m            node.publish_cmd(0.0, 0.0)[m
+[32m+[m[32m            node.destroy_node()[m
+[32m+[m[32m            rclpy.try_shutdown()[m
+[32m+[m
+[32m+[m
+[32m+[m[32mif __name__ == '__main__':[m
+[32m+[m[32m    main()[m
+\ No newline at end of file[m
+[1mdiff --git a/setup.py b/setup.py[m
+[1mindex 2e4a6af..fd1c09a 100644[m
+[1m--- a/setup.py[m
+[1m+++ b/setup.py[m
+[36m@@ -24,6 +24,7 @@[m [msetup([m
+     },[m
+     entry_points={[m
+         'console_scripts': [[m
+[32m+[m[32m            'reactive_explorer = locus.reactive_explorer:main',[m
+         ],[m
+     },[m
+ )[m
