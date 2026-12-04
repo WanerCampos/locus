@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-package_name = 'space_recognition'
+package_name = 'locus'
 
 setup(
     name=package_name,

@@ -1,4 +1,4 @@
-# space_recognition
+# locus
 
 Autonomous exploration and traversability recognition for a simulated
 TurtleBot3 in Gazebo, built with ROS 2.
