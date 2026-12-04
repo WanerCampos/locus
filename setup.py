@@ -15,8 +15,8 @@ setup(
     zip_safe=True,
     maintainer='waner',
     maintainer_email='waner.campos@hotmail.com',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='Autonomous exploration and traversability recognition in Gazebo with ROS 2',
+    license='MIT',
     extras_require={
         'test': [
             'pytest',

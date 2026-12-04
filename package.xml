@@ -3,9 +3,9 @@
 <package format="3">
   <name>locus</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Autonomous exploration and traversability recognition in Gazebo with ROS 2</description>
   <maintainer email="waner.campos@hotmail.com">waner</maintainer>
-  <license>TODO: License declaration</license>
+  <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>sensor_msgs</depend>
