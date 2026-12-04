@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'reactive_explorer = locus.reactive_explorer:main',
         ],
     },
 )
